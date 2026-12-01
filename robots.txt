@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://mhd-taha-almala.github.io/orshina-scholarships/sitemap.xml
