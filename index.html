@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070e22">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Orshina Scholarships">
+  <meta property="og:description" content="Global interactive directory of scholarships, universities, annual cycles and student tools.">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Orshina Scholarships — Global interactive directory of scholarships, universities, recurring annual cycles, and student tools.">
+  <title>Orshina Scholarships | Global Scholarship &amp; University Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#" aria-label="Orshina Scholarships Home">
+        <span class="mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong data-i18n="brand">Orshina Scholarships</strong>
+          <small data-i18n="brandSub">Global Atlas</small>
+        </span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary Navigation">
+        <a href="#hub" data-i18n="navHub">Interactive Hub</a>
+        <a href="#finder" data-i18n="navFinder">Directory</a>
+        <a href="#follow" data-i18n="navFollow">Updates</a>
+        <a href="#about" data-i18n="navAbout">About</a>
+      </nav>
+
+      <div class="tools">
+        <div class="lang-switch" role="group" aria-label="Interface Language">
+          <select id="lang-select" aria-label="Select Language">
+            <option value="en">EN · English</option>
+            <option value="ar">AR · العربية</option>
+            <option value="it">IT · Italiano</option>
+            <option value="fr">FR · Français</option>
+            <option value="es">ES · Español</option>
+          </select>
+        </div>
+        <button id="theme-btn" class="btn-tool" type="button" aria-label="Toggle Color Theme">☾ Dark</button>
+        <button id="menu-btn" class="btn-tool menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero reveal">
+      <div class="glow-orb glow-1" aria-hidden="true"></div>
+      <div class="glow-orb glow-2" aria-hidden="true"></div>
+      <canvas id="particle-canvas" class="particle-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-main">
+        <p class="pill-live">
+          <span class="pulse"></span>
+          <span data-i18n="heroBadge">Orshina Scholarships · Recurring Annual Cycles</span>
+        </p>
+        <h1 data-i18n="heroTitle">Orshina Scholarships: Explore Global Grants &amp; Universities</h1>
+        <p class="hero-lead" data-i18n="heroSub">Discover 2,160+ funded scholarships and academic tracks across 3,200+ universities in Italy, Spain, Romania, Czechia, Netherlands, Germany, UK, USA, Asia, and worldwide — with automatic annual cycle tracking.</p>
+
+        <div class="hero-btns">
+          <a class="btn-cta" href="#finder" data-i18n="ctaExplore">Explore Scholarships</a>
+          <a class="btn-outline-light" href="https://www.instagram.com/mhd_taha_almla/" target="_blank" rel="noopener noreferrer" data-i18n="ctaFollow">Follow @mhd_taha_almla</a>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi">
+            <strong class="counter" data-target="2160">0</strong>
+            <span data-i18n="kpiGrants">Verified Programs</span>
+          </div>
+          <div class="kpi">
+            <strong class="counter" data-target="3200">0</strong>
+            <span data-i18n="kpiUnis">Global Universities</span>
+          </div>
+          <div class="kpi">
+            <strong class="counter" data-target="24">0</strong>
+            <span data-i18n="kpiCountries">Featured Destinations</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="portrait-card tilt-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="data:image/jpeg;base64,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" alt="Mohammad Taha Almala">
+          </div>
+        </div>
+        <div class="portrait-copy">
+          <h2 data-i18n="authorName">Mohammad Taha Almala</h2>
+          <p data-i18n="portraitRole">Mechanical Design Engineer &amp; Master’s Student at University of Calabria, Italy</p>
+        </div>
+        <div class="mini-badges">
+          <span data-i18n="badgeCycle">Auto-Recurring Cycles</span>
+          <span data-i18n="badgeMoi">MOI &amp; Waiver Filter</span>
+        </div>
+        <div id="next-mini" class="next-mini"></div>
+      </aside>
+    </section>
+
+    <section id="hub" class="feature-hub reveal" aria-labelledby="hub-title">
+      <div class="hub-top">
+        <div>
+          <p class="sec-eyebrow" data-i18n="hubEyebrow">Interactive Student Tools</p>
+          <h2 id="hub-title" data-i18n="hubTitle">Check Readiness &amp; Climb the Application Ladder</h2>
+        </div>
+        <div id="level-pills" class="level-pills" role="group" aria-label="Filter by Degree Level"></div>
+      </div>
+
+      <div class="hub-grid">
+        <div class="tool-card tilt-card">
+          <div class="tool-head">
+            <span class="tool-badge">01</span>
+            <h3 data-i18n="quizTitle">Quick Readiness Check</h3>
+          </div>
+          <p data-i18n="quizDesc">Select your current document status to get tailored filter recommendations.</p>
+          <div id="quiz-area" class="quiz-area"></div>
+          <button id="quiz-next-btn" class="btn-accent" type="button" data-i18n="quizBtn">Next Question</button>
+        </div>
+
+        <div class="tool-card tilt-card">
+          <div class="tool-head">
+            <span class="tool-badge">02</span>
+            <h3 data-i18n="ladderTitle">Application Ladder</h3>
+          </div>
+          <p data-i18n="ladderDesc">Track your step-by-step progress from choosing a destination to submitting.</p>
+          <div id="ladder-list" class="ladder-steps"></div>
+          <button id="ladder-step-btn" class="btn-accent" type="button" data-i18n="ladderBtn">Advance Step</button>
+        </div>
+
+        <div class="tool-card tilt-card">
+          <div class="tool-head">
+            <span class="tool-badge">03</span>
+            <h3 data-i18n="moiCardTitle">No-IELTS / No-TOEFL Routes</h3>
+          </div>
+          <p data-i18n="moiCardDesc">Filter programs accepting an official Medium-of-Instruction (MOI) letter or conditional test waiver.</p>
+          <p class="tip-highlight" data-i18n="moiCardTip">Note: Local language course certificates differ from official university MOI letters.</p>
+          <button id="moi-filter-btn" class="btn-accent" type="button" data-i18n="moiCardBtn">Show No-Test Grants</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="finder" class="reveal" aria-labelledby="finder-title">
+      <div class="sec-head">
+        <div>
+          <p class="sec-eyebrow" data-i18n="dirEyebrow">Country Flags &amp; Global University Directory</p>
+          <h2 id="finder-title" data-i18n="dirTitle">Orshina Global Scholarships &amp; Universities</h2>
+        </div>
+        <p id="today-label" class="today-label"></p>
+      </div>
+
+      <div id="country-ribbon" class="country-ribbon" role="tablist" aria-label="Countries"></div>
+
+      <div class="filter-box">
+        <div class="filter-top-row">
+          <div id="tabs" class="tabs"></div>
+          <button id="toggle-filters-btn" class="btn-tool mobile-filter-toggle" type="button" aria-expanded="true" data-i18n="toggleFilters">Filters</button>
+        </div>
+        <form id="filters" class="filter-grid" autocomplete="off">
+          <label class="search-col">
+            <span data-i18n="searchLbl">Quick Search</span>
+            <input id="q" type="search" placeholder="Country, university, scholarship, major...">
+          </label>
+          <label>
+            <span data-i18n="countryLbl">Country</span>
+            <select id="country-sel"></select>
+          </label>
+          <label>
+            <span data-i18n="fieldLbl">Field of Study</span>
+            <select id="field-sel"></select>
+          </label>
+          <label>
+            <span data-i18n="degreeLbl">Degree Level</span>
+            <select id="degree-sel"></select>
+          </label>
+          <label>
+            <span data-i18n="langLbl">Language Proof</span>
+            <select id="lang-sel"></select>
+          </label>
+          <label>
+            <span data-i18n="statusLbl">Cycle Status</span>
+            <select id="status-sel"></select>
+          </label>
+          <button id="reset-filters" type="button" data-i18n="resetBtn">Reset</button>
+        </form>
+      </div>
+
+      <div class="result-bar">
+        <div class="result-meta">
+          <p id="result-count" role="status"></p>
+          <button id="saved-only-btn" class="saved-pill" type="button" aria-pressed="false">
+            <span>★</span>
+            <span data-i18n="savedLbl">Saved</span>
+            <strong id="saved-count">0</strong>
+          </button>
+        </div>
+        <div class="sort-wrap">
+          <label for="sort-sel" data-i18n="sortLbl">Sort by:</label>
+          <select id="sort-sel"></select>
+        </div>
+      </div>
+
+      <div id="cards" class="cards"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+
+    <section id="follow" class="follow-box reveal" aria-labelledby="follow-title">
+      <div>
+        <h2 id="follow-title" data-i18n="followTitle">Follow for More Scholarships &amp; Admission Tips</h2>
+        <p data-i18n="followDesc">Get timely updates on newly opened fully funded scholarships, SOP &amp; CV breakdowns, and studying in Europe and Italy.</p>
+        <div class="follow-tags">
+          <span data-i18n="fTag1">Fresh Grant Alerts</span>
+          <span data-i18n="fTag2">SOP &amp; CV Breakdowns</span>
+          <span data-i18n="fTag3">Studying in Europe &amp; Italy</span>
+        </div>
+        <a class="btn-ig" href="https://www.instagram.com/mhd_taha_almla/" target="_blank" rel="noopener noreferrer">
+          <span>↗</span>
+          <span data-i18n="followBtn">Follow @mhd_taha_almla</span>
+        </a>
+      </div>
+      <div class="ig-card">
+        <span class="ig-handle">@mhd_taha_almla</span>
+        <strong data-i18n="igCardHead">Direct Updates for Global Applicants</strong>
+        <small data-i18n="igCardSub">Tap to open the official Instagram profile and stay ahead of upcoming deadlines.</small>
+      </div>
+    </section>
+
+    <section id="about" class="about-card reveal" aria-labelledby="about-title">
+      <img src="data:image/jpeg;base64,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" alt="Mohammad Taha Almala" width="120" height="120">
+      <div>
+        <p class="sec-eyebrow" data-i18n="navAbout">About</p>
+        <h2 id="about-title" data-i18n="authorName">Mohammad Taha Almala</h2>
+        <p data-i18n="authorBio">Mechanical Design Engineer and Master’s student at the University of Calabria in Italy. I share funded scholarship opportunities and step-by-step application guidance on Instagram, and showcase my frontend and UI/UX engineering work in my portfolio.</p>
+        <div class="social-links">
+          <a href="https://www.instagram.com/mhd_taha_almla/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/in/mhamad-taha-almla/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://mhd-taha-almala.github.io/" target="_blank" rel="noopener noreferrer" data-i18n="portfolioLbl">Portfolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-row">
+      <div>
+        <strong data-i18n="brand">Orshina Scholarships</strong>
+        <p data-i18n="footerNote">Orshina Scholarships — Deadlines use recurring annual cycles to stay current every year. Always verify final dates and requirements on the official institution portal.</p>
+      </div>
+      <button id="back-top-btn" class="btn-tool" type="button" data-i18n="backTop">↑ Back to Top</button>
+    </div>
+  </footer>
+
+  <dialog id="detail-modal">
+    <div class="m-head">
+      <div>
+        <div id="md-chips" class="chips"></div>
+        <h3 id="md-title"></h3>
+      </div>
+      <button id="md-close" class="m-close" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="m-body">
+      <p id="md-summary" class="m-summary"></p>
+      <div class="m-grid">
+        <div class="m-box"><small data-i18n="countryLbl">Country</small><strong id="md-country"></strong></div>
+        <div class="m-box"><small data-i18n="uniLbl">Institution</small><strong id="md-uni"></strong></div>
+        <div class="m-box"><small data-i18n="degreeLbl">Degree Level</small><strong id="md-deg"></strong></div>
+        <div class="m-box"><small data-i18n="fieldLbl">Field of Study</small><strong id="md-field"></strong></div>
+      </div>
+      <div class="m-box"><small data-i18n="eligLbl">Eligibility &amp; Requirements</small><p id="md-elig"></p></div>
+      <div class="m-box"><small data-i18n="langRulesLbl">Language Requirements</small><p id="md-rule"></p></div>
+    </div>
+    <div class="m-foot">
+      <span id="md-cycle" class="m-cycle"></span>
+      <div class="m-foot-actions">
+        <button id="md-copy-btn" class="btn-tool" type="button" data-i18n="copyBtn">Copy Summary</button>
+        <a id="md-link" class="btn-cta" target="_blank" rel="noopener noreferrer" data-i18n="applyLbl">Official Portal ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
